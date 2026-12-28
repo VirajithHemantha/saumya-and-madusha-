@@ -21,8 +21,6 @@ export const wedding = {
 
 export const coupleNames = `${wedding.bride.name} & ${wedding.groom.name}`;
 
-/**
- * Google Apps Script web app URL (ends in /exec). See google-apps-script/SETUP.md.
- * Paste it between the quotes, or set VITE_GOOGLE_APPS_SCRIPT_URL on your host.
- */
-export const APPS_SCRIPT_URL: string = import.meta.env.VITE_GOOGLE_APPS_SCRIPT_URL || '';
+/** Google Apps Script web app that saves RSVPs and wishes. See google-apps-script/SETUP.md. */
+export const APPS_SCRIPT_URL =
+  'https://script.google.com/macros/s/AKfycby6OiZDg-VWA5hpHKjeKjDfsScZRDvBdKM2OuUg_1ruLV10v7YVgbKliARPcAmpEivfrQ/exec';
