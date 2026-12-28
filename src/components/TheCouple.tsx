@@ -7,14 +7,6 @@ export function TheCouple() {
       {/* Background Texture Overlay */}
       <div className="absolute inset-0 bg-texture-paper opacity-50 mix-blend-multiply pointer-events-none z-0"></div>
 
-      {/* Background Image */}
-      <div className="absolute inset-0 z-0 flex items-center justify-center pointer-events-none">
-        <img 
-          src="/12.jpg" 
-          alt="Vintage Sketch Background" 
-          className="w-full h-full object-cover opacity-[0.15] mix-blend-multiply" 
-        />
-      </div>
       <motion.div
         initial={{ opacity: 0, y: 30 }}
         whileInView={{ opacity: 1, y: 0 }}
@@ -28,15 +20,16 @@ export function TheCouple() {
 
         <div className="flex flex-col md:flex-row items-center justify-center gap-16 md:gap-24 w-full">
           
-          {/* LEFT: Vintage Framed Photograph */}
-          <div className="w-full md:w-1/2 flex justify-center md:justify-end relative">
-            <div className="relative w-[85%] max-w-sm rotate-[-2deg]">
-              <img 
-                src="/55.jpg" 
-                alt="Our Story" 
-                className="w-full h-auto drop-shadow-[0_15px_35px_rgba(60,43,37,0.15)]"
-              />
-            </div>
+          {/* LEFT: Couple illustration */}
+          <div className="w-full md:w-1/2 flex justify-center md:justify-end">
+            <img 
+              src="/c.png" 
+              alt="Saumya and Madusha seated together in traditional wedding attire" 
+              width={1122}
+              height={1402}
+              loading="lazy"
+              className="w-full max-w-md h-auto drop-shadow-[0_15px_25px_rgba(60,43,37,0.2)]"
+            />
           </div>
 
           {/* RIGHT: Text */}

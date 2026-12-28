@@ -1,8 +1,10 @@
 import { useState } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
+import { Phone } from 'lucide-react';
 import { RSVPForm } from './RSVPForm';
+import { wedding } from '../config';
 
-export function RSVPSection() {
+export function RSVPSection({ guest }: { guest: string }) {
   const [isFormOpen, setIsFormOpen] = useState(false);
 
   return (
@@ -35,10 +37,6 @@ export function RSVPSection() {
           Your presence would make our celebration complete.
         </p>
 
-        <p className="font-sans text-xs md:text-sm tracking-[0.2em] text-[#3C2B25] uppercase mb-12 font-medium">
-          Please RSVP by 31 October 2026
-        </p>
-
         {/* Vintage Seal/Label Button */}
         <button 
           onClick={() => setIsFormOpen(true)}
@@ -49,11 +47,20 @@ export function RSVPSection() {
           <span className="font-sans text-sm tracking-[0.3em] uppercase relative z-10">RSVP</span>
         </button>
 
+        <div className="relative mt-12 flex flex-col sm:flex-row gap-6 sm:gap-12">
+          {[wedding.groom, wedding.bride].map((person) => (
+            <a key={person.tel} href={`tel:${person.tel}`} className="flex flex-col items-center gap-1 text-[#3C2B25] hover:text-[#681F2B] transition-colors">
+              <span className="font-serif text-xl">{person.name}</span>
+              <span className="inline-flex items-center gap-2 font-sans text-sm"><Phone size={14} />{person.phone}</span>
+            </a>
+          ))}
+        </div>
+
       </motion.div>
 
       <AnimatePresence>
         {isFormOpen && (
-          <RSVPForm onClose={() => setIsFormOpen(false)} />
+          <RSVPForm guest={guest} onClose={() => setIsFormOpen(false)} />
         )}
       </AnimatePresence>
     </section>

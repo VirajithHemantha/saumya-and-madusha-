@@ -1,4 +1,5 @@
 import { motion } from 'motion/react';
+import { wedding } from '../config';
 
 export function TheDate() {
   return (
@@ -24,24 +25,24 @@ export function TheDate() {
 
           <div className="mt-8 flex flex-col items-center">
             <p className="font-serif text-2xl md:text-3xl text-[#3C2B25] uppercase tracking-[0.2em] mb-4">
-              November
+              {wedding.month}
             </p>
             
-            <div className="relative my-4 flex items-center justify-center w-40 h-40">
+            <div className="relative my-10 flex items-center justify-center w-40 h-40">
               {/* Burgundy oval highlight */}
               <div className="absolute inset-0 border-2 border-[#681F2B] rounded-[50%] opacity-80 -rotate-6 transform scale-x-[1.2]"></div>
               
               <p className="font-serif text-7xl md:text-8xl text-[#681F2B] font-medium leading-none z-10">
-                14
+                {wedding.day}
               </p>
 
               {/* Tiny calendar markings */}
-              <div className="absolute -top-8 -right-4 font-script text-2xl text-[#7B8067] z-20">Saturday</div>
-              <div className="absolute -bottom-8 -left-2 font-sans text-[10px] md:text-xs text-[#3C2B25]/80 uppercase tracking-widest z-20">6:00 PM</div>
+              <div className="absolute -top-8 -right-4 font-script text-2xl text-[#7B8067] z-20">{wedding.weekday}</div>
+              <div className="absolute -bottom-8 -left-2 font-sans text-[10px] md:text-xs text-[#3C2B25]/80 uppercase tracking-widest z-20">9:00 AM</div>
             </div>
 
             <p className="font-serif text-2xl md:text-3xl text-[#3C2B25] uppercase tracking-[0.2em] mt-4">
-              2026
+              {wedding.year}
             </p>
           </div>
 

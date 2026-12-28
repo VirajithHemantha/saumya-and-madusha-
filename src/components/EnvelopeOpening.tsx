@@ -1,6 +1,7 @@
 import React, { useState } from "react";
 import { motion, AnimatePresence } from 'motion/react';
 import { FloatingPetals } from './FloatingPetals';
+import { coupleNames, wedding } from '../config';
 
 export function EnvelopeOpening({ onComplete, onMusicStart }: { onComplete: () => void, onMusicStart?: () => void }) {
   const [isOpening, setIsOpening] = useState(false);
@@ -41,7 +42,7 @@ export function EnvelopeOpening({ onComplete, onMusicStart }: { onComplete: () =
             >
               <div className="vintage-corners-inner absolute inset-2" />
               <div className="text-center">
-                <h2 className="font-serif text-[#3C2B25] text-xl sm:text-2xl italic tracking-wider mb-2">Olivia & Alexander</h2>
+                <h2 className="font-serif text-[#3C2B25] text-xl sm:text-2xl italic tracking-wider mb-2">{coupleNames}</h2>
               </div>
             </motion.div>
 
@@ -75,13 +76,14 @@ export function EnvelopeOpening({ onComplete, onMusicStart }: { onComplete: () =
               {/* Wax Seal */}
               <motion.button
                 onClick={handleStart}
+                aria-label="Open the invitation"
                 animate={isOpening ? { opacity: 0, scale: 0.5 } : { opacity: 1, scale: 1 }}
                 transition={{ duration: 0.3 }}
                 className="absolute bottom-[-25px] left-1/2 -translate-x-1/2 w-16 h-16 rounded-full bg-[#681F2B] shadow-lg flex items-center justify-center cursor-pointer hover:scale-105 transition-transform border border-[#7D3942]"
                 style={{ backfaceVisibility: "hidden" }}
               >
                 <div className="w-12 h-12 rounded-full border border-white/20 flex items-center justify-center">
-                  <span className="font-serif text-[#FAF4E7] text-lg">O&A</span>
+                  <span className="font-serif text-[#FAF4E7] text-sm whitespace-nowrap">{wedding.initials}</span>
                 </div>
               </motion.button>
             </motion.div>
@@ -94,7 +96,7 @@ export function EnvelopeOpening({ onComplete, onMusicStart }: { onComplete: () =
               transition={{ delay: 1 }}
               className="absolute bottom-12 left-1/2 -translate-x-1/2 flex flex-col items-center"
             >
-              <p className="font-sans text-xs tracking-[0.3em] text-[#3C2B25] uppercase mb-2">Open the invitation</p>
+              <p className="font-sans text-xs tracking-[0.3em] text-[#3C2B25] uppercase mb-2 text-center whitespace-nowrap">Open the invitation</p>
               <motion.div 
                 animate={{ y: [0, 5, 0] }} 
                 transition={{ repeat: Infinity, duration: 2 }}

@@ -2,32 +2,47 @@ import React, { useState } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
 import { X } from 'lucide-react';
 import { toast } from 'sonner';
+import { createPortal } from 'react-dom';
+import { wedding } from '../config';
+import { submitToSheet } from '../lib/submit';
 
 interface RSVPFormProps {
+  guest: string;
   onClose: () => void;
 }
 
-export function RSVPForm({ onClose }: RSVPFormProps) {
+export function RSVPForm({ guest, onClose }: RSVPFormProps) {
   const [attendance, setAttendance] = useState<'accepts' | 'declines' | null>(null);
+  const [name, setName] = useState(guest);
+  const [guests, setGuests] = useState('');
   const [isSubmitting, setIsSubmitting] = useState(false);
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
+    if (!attendance || !name.trim()) return;
     setIsSubmitting(true);
-    
-    // Simulate seal animation
-    setTimeout(() => {
-      toast.success("Thank you for your response");
+    try {
+      await submitToSheet('RSVP', {
+        name: name.trim(),
+        attendance: attendance === 'accepts' ? 'Attending' : 'Not attending',
+        guests: attendance === 'accepts' ? guests : '0',
+      });
+      toast.success('Thank you for your response');
       onClose();
-    }, 2000);
+    } catch (error) {
+      console.error('RSVP not saved:', error);
+      toast.error(`Your response could not be sent. Please try again or call ${wedding.groom.name} on ${wedding.groom.phone}.`);
+      setIsSubmitting(false);
+    }
   };
 
-  return (
+  // Rendered on <body> so the page's fixed menu and music buttons can't cover it
+  return createPortal(
     <motion.div
       initial={{ opacity: 0 }}
       animate={{ opacity: 1 }}
       exit={{ opacity: 0 }}
-      className="fixed inset-0 z-50 flex items-center justify-center p-4 md:p-8"
+      className="fixed inset-0 z-[60] flex items-center justify-center p-4 md:p-8"
     >
       <div className="absolute inset-0 bg-[#3C2B25]/60 backdrop-blur-sm" onClick={!isSubmitting ? onClose : undefined} />
       
@@ -44,6 +59,7 @@ export function RSVPForm({ onClose }: RSVPFormProps) {
           <h2 className="font-serif text-2xl md:text-3xl text-[#681F2B] uppercase tracking-widest text-center w-full">Your Response</h2>
           <button 
             onClick={onClose}
+            aria-label="Close"
             disabled={isSubmitting}
             className="absolute right-6 md:right-10 top-6 md:top-10 text-[#3C2B25]/60 hover:text-[#681F2B] transition-colors"
           >
@@ -61,22 +77,30 @@ export function RSVPForm({ onClose }: RSVPFormProps) {
                 className="flex flex-col gap-8 relative z-10"
               >
                 <div className="flex flex-col gap-2">
-                  <label className="font-sans text-xs tracking-[0.2em] text-[#3C2B25] uppercase text-center">Your Name</label>
+                  <label htmlFor="rsvp-name" className="font-sans text-xs tracking-[0.2em] text-[#3C2B25] uppercase text-center">Your Name</label>
                   <input 
                     type="text" 
+                    id="rsvp-name"
                     required
+                    maxLength={100}
+                    value={name}
+                    onChange={(e) => setName(e.target.value)}
                     className="w-full bg-transparent border-b border-[#B79A63]/50 pb-2 text-[#3C2B25] font-serif text-xl md:text-2xl text-center focus:outline-none focus:border-[#681F2B] transition-colors placeholder:text-[#3C2B25]/30"
-                    placeholder="M. & Mme. Dupont"
+                    placeholder="e.g. Sanjaya"
                   />
                 </div>
 
                 <div className="flex flex-col gap-2">
-                  <label className="font-sans text-xs tracking-[0.2em] text-[#3C2B25] uppercase text-center">Number of Guests</label>
+                  <label htmlFor="rsvp-guests" className="font-sans text-xs tracking-[0.2em] text-[#3C2B25] uppercase text-center">Number of Guests</label>
                   <input 
                     type="number" 
                     min="1"
                     max="10"
-                    required
+                    id="rsvp-guests"
+                    required={attendance !== 'declines'}
+                    disabled={attendance === 'declines'}
+                    value={attendance === 'declines' ? '' : guests}
+                    onChange={(e) => setGuests(e.target.value)}
                     className="w-full bg-transparent border-b border-[#B79A63]/50 pb-2 text-[#3C2B25] font-serif text-xl md:text-2xl text-center focus:outline-none focus:border-[#681F2B] transition-colors placeholder:text-[#3C2B25]/30"
                     placeholder="2"
                   />
@@ -134,7 +158,7 @@ export function RSVPForm({ onClose }: RSVPFormProps) {
                   transition={{ type: "spring", stiffness: 100, damping: 10 }}
                   className="w-24 h-24 rounded-full bg-[#681F2B] shadow-xl flex items-center justify-center border-2 border-[#7D3942] mb-6"
                 >
-                   <span className="font-serif text-[#FAF4E7] text-3xl">O&A</span>
+                   <span className="font-serif text-[#FAF4E7] text-xl whitespace-nowrap">{wedding.initials}</span>
                 </motion.div>
                 <p className="font-serif italic text-xl text-[#3C2B25]">Sealing your response...</p>
               </motion.div>
@@ -142,6 +166,7 @@ export function RSVPForm({ onClose }: RSVPFormProps) {
           </AnimatePresence>
         </div>
       </motion.div>
-    </motion.div>
+    </motion.div>,
+    document.body,
   );
 }

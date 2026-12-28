@@ -1,10 +1,11 @@
 import { motion } from 'motion/react';
+import { wedding } from '../config';
 
 export function TheEvening() {
   const schedule = [
     { 
-      event: "Ceremony", 
-      time: "6:00 PM", 
+      event: "Poruwa Ceremony", 
+      time: wedding.poruwaTime, 
       icon: (
         <svg viewBox="0 0 24 24" className="w-10 h-10 stroke-[#B79A63] fill-none" strokeWidth="1">
           <path d="M12 3 L4 9 L4 21 L20 21 L20 9 Z" />
@@ -14,22 +15,12 @@ export function TheEvening() {
       )
     },
     { 
-      event: "Reception", 
-      time: "7:30 PM", 
+      event: "Celebration", 
+      time: wedding.time, 
       icon: (
         <svg viewBox="0 0 24 24" className="w-10 h-10 stroke-[#B79A63] fill-none" strokeWidth="1">
           <circle cx="12" cy="12" r="9" />
           <path d="M12 7 L12 12 L15 15" />
-        </svg>
-      )
-    },
-    { 
-      event: "Dress Code", 
-      time: "Formal", 
-      icon: (
-        <svg viewBox="0 0 24 24" className="w-10 h-10 stroke-[#B79A63] fill-none" strokeWidth="1">
-          <path d="M7 6 L12 10 L17 6 L12 14 Z" />
-          <path d="M12 14 L12 21" />
         </svg>
       )
     }
@@ -62,7 +53,7 @@ export function TheEvening() {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ duration: 0.8, delay: index * 0.2 }}
-              className="flex flex-col items-center text-center w-full md:w-1/3 relative"
+              className="flex flex-col items-center text-center w-full md:w-1/2 relative"
             >
               {/* Divider for desktop */}
               {index !== 0 && (

@@ -1,34 +1,24 @@
 import { useState, useEffect } from 'react';
 import { motion } from 'motion/react';
+import { wedding } from '../config';
+
+const targetTime = new Date(wedding.startsAt).getTime();
+
+function getTimeLeft() {
+  const seconds = Math.max(0, Math.floor((targetTime - Date.now()) / 1000));
+  return {
+    days: Math.floor(seconds / 86400),
+    hours: Math.floor((seconds % 86400) / 3600),
+    minutes: Math.floor((seconds % 3600) / 60),
+    seconds: seconds % 60,
+  };
+}
 
 export function Countdown() {
-  const [timeLeft, setTimeLeft] = useState({
-    days: 32,
-    hours: 8,
-    minutes: 24,
-    seconds: 18
-  });
+  const [timeLeft, setTimeLeft] = useState(getTimeLeft);
 
   useEffect(() => {
-    const targetDate = new Date('2026-11-14T18:00:00').getTime();
-
-    const interval = setInterval(() => {
-      const now = new Date().getTime();
-      const distance = targetDate - now;
-
-      if (distance < 0) {
-        clearInterval(interval);
-        return;
-      }
-
-      setTimeLeft({
-        days: Math.floor(distance / (1000 * 60 * 60 * 24)),
-        hours: Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60)),
-        minutes: Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60)),
-        seconds: Math.floor((distance % (1000 * 60)) / 1000)
-      });
-    }, 1000);
-
+    const interval = setInterval(() => setTimeLeft(getTimeLeft()), 1000);
     return () => clearInterval(interval);
   }, []);
 
@@ -48,7 +38,7 @@ export function Countdown() {
       <div className="relative z-10 w-full max-w-4xl mx-auto flex flex-col items-center">
         
         <h2 className="font-serif text-3xl md:text-4xl text-[#3C2B25] uppercase tracking-[0.2em] mb-16 text-center">
-          Until we say "I do"
+          Until we say "I&nbsp;do"
         </h2>
 
         {/* Vintage Ornamental Frame with Clock behind it */}

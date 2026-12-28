@@ -8,30 +8,32 @@ export function IntroVideo({ onComplete }: { onComplete: () => void }) {
       animate={{ opacity: 1 }}
       exit={{ opacity: 0 }}
       transition={{ duration: 1.5 }}
-      className="fixed inset-0 z-50 bg-[#111] flex items-center justify-center overflow-hidden"
+      className="fixed inset-0 z-50 bg-[#3C2B25] flex items-end justify-center overflow-hidden"
     >
+      {/* Portrait clip: fills phones, shown whole on landscape screens */}
       <video 
         autoPlay 
         muted 
         playsInline 
         onEnded={onComplete}
-        className="absolute inset-0 w-full h-full object-cover opacity-60"
-      >
-        <source src="/intro.mp4" type="video/mp4" />
-      </video>
+        onError={onComplete}
+        src="/b.mp4"
+        className="absolute inset-0 w-full h-full object-cover landscape:object-contain"
+      />
+
+      <div className="absolute inset-x-0 bottom-0 h-1/2 bg-gradient-to-t from-[#3C2B25] via-[#3C2B25]/60 to-transparent pointer-events-none" />
       
-      <div className="relative z-10 flex flex-col items-center p-6 text-center">
-         <h1 className="font-serif text-4xl md:text-6xl text-[#FAF4E7] tracking-widest uppercase opacity-90 drop-shadow-2xl">
+      <div className="relative z-10 flex flex-col items-center gap-8 px-6 pb-12 text-center">
+         <h1 className="font-serif text-3xl md:text-4xl text-[#FAF4E7] tracking-widest uppercase drop-shadow-lg">
            You are welcome
          </h1>
+         <button
+           onClick={onComplete}
+           className="text-[#FAF4E7] font-sans text-xs tracking-widest uppercase opacity-80 hover:opacity-100 transition-opacity border-b border-[#FAF4E7]/40 pb-1"
+         >
+           Skip Video
+         </button>
       </div>
-
-      <button
-        onClick={onComplete}
-        className="absolute bottom-12 text-[#FAF4E7] font-sans text-xs tracking-widest uppercase opacity-70 hover:opacity-100 transition-opacity z-20 border-b border-[#FAF4E7]/30 pb-1"
-      >
-        Skip Video
-      </button>
     </motion.div>
   );
 }

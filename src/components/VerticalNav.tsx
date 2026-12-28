@@ -4,9 +4,10 @@ import { Menu, X } from 'lucide-react';
 
 const navItems = [
   { id: 'section-couple', label: '01 — THE COUPLE' },
-  { id: 'section-evening', label: '02 — THE EVENING' },
+  { id: 'section-evening', label: '02 — THE CELEBRATION' },
   { id: 'section-venue', label: '03 — THE VENUE' },
   { id: 'section-rsvp', label: '04 — RSVP' },
+  { id: 'section-wishes', label: '05 — WISHES' },
 ];
 
 export function VerticalNav() {
@@ -49,7 +50,7 @@ export function VerticalNav() {
     <>
       {/* Desktop Vertical Nav */}
       <nav className="hidden md:flex fixed left-0 top-0 h-screen w-16 lg:w-20 xl:w-24 flex-col justify-center items-center z-40 border-r border-[#B79A63]/30 bg-[#F3E9D5]/90 backdrop-blur-md">
-        <div className="flex flex-col gap-16 items-center w-full">
+        <div className="flex flex-col gap-8 items-center w-full">
           {navItems.map((item) => (
             <button
               key={item.id}

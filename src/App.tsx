@@ -13,6 +13,11 @@ import { VerticalNav } from './components/VerticalNav';
 import { MusicControl } from './components/MusicControl';
 import { EnvelopeOpening } from './components/EnvelopeOpening';
 import { IntroVideo } from './components/IntroVideo';
+import { WishesSection } from './components/WishesSection';
+import { coupleNames } from './config';
+import { getGuestFromUrl } from './lib/guest';
+
+const guest = getGuestFromUrl(window.location.pathname, window.location.search);
 
 export default function App() {
   const [step, setStep] = useState<'envelope' | 'video' | 'main'>('envelope');
@@ -20,7 +25,7 @@ export default function App() {
   const audioRef = useRef<HTMLAudioElement | null>(null);
   
   useEffect(() => {
-    audioRef.current = new Audio("/piaf.mp3");
+    audioRef.current = new Audio("/song.mp3");
     audioRef.current.loop = true;
     audioRef.current.volume = 0.3;
     audioRef.current.preload = 'auto';
@@ -90,37 +95,29 @@ export default function App() {
             </div>
 
             <main className="relative z-10 flex flex-col w-full mx-auto md:ml-[5%] lg:ml-[8%] xl:ml-[10%] md:w-[90%] xl:w-[85%] 2xl:w-[80%]">
-              <Hero />
+              <Hero guest={guest} />
               <div id="section-couple"><TheCouple /></div>
               <TheDate />
               <div id="section-evening"><TheEvening /></div>
               <div id="section-venue"><Venue /></div>
               <Countdown />
-              <div id="section-rsvp"><RSVPSection /></div>
+              <div id="section-rsvp"><RSVPSection guest={guest} /></div>
+              <div id="section-wishes"><WishesSection guest={guest} /></div>
 
               {/* Final Section */}
               <section className="relative bg-[#FAF4E7] py-32 px-6 flex flex-col items-center justify-center border-t border-[#B79A63]/30 overflow-hidden text-center z-20">
                 
-                {/* Background Image */}
-                <div className="absolute inset-0 z-0 flex items-center justify-center">
-                  <img 
-                    src="/wishback.jpg" 
-                    alt="Vintage Sketch" 
-                    className="w-full h-full object-cover opacity-[0.15] mix-blend-multiply" 
-                  />
-                </div>
-
                 <div className="absolute inset-2 border border-[#B79A63]/30 pointer-events-none z-10"></div>
                 <div className="vintage-corners absolute inset-6 opacity-60 z-10 pointer-events-none"></div>
                 
                 <div className="relative z-20 flex flex-col items-center">
                 
                 <h2 className="font-serif text-3xl md:text-5xl text-[#3C2B25] uppercase tracking-widest mb-6">
-                  Olivia & Alexander
+                  {coupleNames}
                 </h2>
                 
                 <p className="font-sans text-sm md:text-base tracking-[0.3em] uppercase text-[#7D3942] mb-12">
-                  14 · 11 · 2026
+                  28 · 01 · 2027
                 </p>
                 
                 <p className="font-serif italic text-2xl md:text-4xl text-[#3C2B25]">
@@ -136,7 +133,6 @@ export default function App() {
                 
                 </div>
 
-                <img src="/11.png" alt="" className="absolute bottom-4 right-8 w-20 h-auto opacity-70 -rotate-12 mix-blend-multiply pointer-events-none z-10" />
               </section>
             </main>
 
